@@ -1,0 +1,84 @@
+{% load static %}
+<!doctype html>
+<html lang="en-US" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>OctoSINT</title>
+  <link rel="icon" href="{% static 'icons/favicon.ico' %}?v=20261218" type="image/x-icon">
+  <script src="{% static 'js/boot.js' %}?v=20261218"></script>
+  <link rel="stylesheet" href="{% static 'fonts/fonts.css' %}?v=20261218">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261218">
+  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=20261218">
+  <link rel="stylesheet" href="{% static 'css/graph.css' %}?v=20261218">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261218">
+</head>
+<body class="app-page">
+  <div class="app-shell" id="app-shell" data-incognito="{% if incognito %}true{% else %}false{% endif %}"
+       data-username="{{ request.user.username|default:'' }}" data-admin="{% if request.user.is_staff %}true{% else %}false{% endif %}">
+    <aside class="rail">
+      <a class="rail-brand" href="#" id="brand-home" aria-label="OctoSINT">
+        {% include "partials/logo.html" %}
+      </a>
+      <nav class="rail-nav" aria-label="Main navigation">
+        <button type="button" class="rail-button" data-nav="cases" data-tooltip="nav.cases" data-i18n-aria="nav.cases" aria-label="Cases">
+          <svg class="icon" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#folder"></use></svg>
+        </button>
+        <button type="button" class="rail-button" data-nav="graph" data-tooltip="nav.graph" data-i18n-aria="nav.graph" aria-label="Graph">
+          <svg class="icon" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#network"></use></svg>
+        </button>
+        <button type="button" class="rail-button admin-only" data-nav="users" data-tooltip="nav.users" data-i18n-aria="nav.users" aria-label="Users">
+          <svg class="icon" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#users"></use></svg>
+        </button>
+      </nav>
+      <div class="rail-bottom">
+        <button type="button" class="rail-language" id="lang-toggle" data-i18n-aria="nav.language" aria-label="Change language">
+          <span class="lang-short">ع</span>
+        </button>
+        <button type="button" class="rail-button" id="theme-toggle" data-tooltip="nav.theme" data-i18n-aria="nav.theme" aria-label="Toggle theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#moon"></use></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#sun"></use></svg>
+        </button>
+        <button type="button" class="rail-button" data-nav="settings" data-tooltip="nav.settings" data-i18n-aria="nav.settings" aria-label="Settings">
+          <svg class="icon" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#settings"></use></svg>
+        </button>
+        <button type="button" class="rail-button account-only" id="logout-button" data-tooltip="nav.logout" data-i18n-aria="nav.logout" aria-label="Log out">
+          <svg class="icon" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#log-out"></use></svg>
+        </button>
+      </div>
+    </aside>
+
+    <aside class="context-panel" id="context-panel">
+      <header class="context-head">
+        <div>
+          <p class="eyebrow" id="context-eyebrow"></p>
+          <h2 id="context-title"></h2>
+        </div>
+        <button type="button" class="icon-button panel-close" id="context-close"
+                data-tooltip="nav.closePanel" data-i18n-aria="nav.closePanel" aria-label="Collapse panel">
+          <svg class="icon directional" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#panel-left-close"></use></svg>
+        </button>
+      </header>
+      <div class="context-body" id="context-body"></div>
+      <footer class="context-footer" id="context-footer"></footer>
+    </aside>
+
+    <main class="main" id="main">
+      <div id="screen" class="screen"></div>
+    </main>
+
+    <button type="button" class="sidebar-reopen" id="panel-reopen"
+            data-tooltip="nav.openPanel" data-i18n-aria="nav.openPanel" aria-label="Expand panel">
+      <svg class="icon directional" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#panel-left-open"></use></svg>
+    </button>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  {% if not incognito %}<form id="csrf-form" hidden>{% csrf_token %}</form>{% endif %}
+  <script src="{% static 'vendor/cytoscape.min.js' %}?v=20261218"></script>
+  <script type="module" src="{% static 'js/main.js' %}?v=20261218"></script>
+</body>
+</html>

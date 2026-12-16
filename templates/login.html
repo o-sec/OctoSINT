@@ -1,0 +1,99 @@
+{% load static %}
+<!doctype html>
+<html lang="en-US" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>OctoSINT — Login</title>
+  <link rel="icon" href="{% static 'icons/favicon.ico' %}?v=20261218" type="image/x-icon">
+  <script src="{% static 'js/boot.js' %}?v=20261218"></script>
+  <link rel="stylesheet" href="{% static 'fonts/fonts.css' %}?v=20261218">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261218">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261218">
+</head>
+<body class="auth-page">
+  <header class="auth-topbar">
+    <div class="brand">
+      {% include "partials/logo.html" %}
+      <span class="brand-name">OctoSINT</span>
+    </div>
+    <div class="auth-controls">
+      <button type="button" class="icon-button small" id="lang-toggle" aria-label="Change language">
+        <span class="lang-short">ع</span>
+      </button>
+      <button type="button" class="icon-button small" id="theme-toggle" aria-label="Toggle theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#moon"></use></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#sun"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="login-mark">{% include "partials/logo.html" %}</div>
+      <h1 id="login-title" data-i18n="login.title">Login</h1>
+      <p class="login-subtitle" data-i18n="login.subtitle">Enter your details to login.</p>
+
+      <form id="login-form" novalidate>
+        {% csrf_token %}
+        <div class="form-field">
+          <label for="login-username" data-i18n="login.username">Username</label>
+          <input id="login-username" class="input" name="username" type="text" autocomplete="username" spellcheck="false"
+                 placeholder="Enter your username" data-i18n-placeholder="login.usernamePlaceholder" autofocus>
+        </div>
+        <div class="form-field">
+          <div class="field-label-row">
+            <label for="login-password" data-i18n="login.password">Password</label>
+            <button type="button" class="text-link" id="forgot-link" data-i18n="login.forgot">Forgot password?</button>
+          </div>
+          <div class="password-field">
+            <input id="login-password" class="input" name="password" type="password" autocomplete="current-password"
+                   placeholder="Enter your password" data-i18n-placeholder="login.passwordPlaceholder">
+            <button type="button" class="password-toggle" id="password-toggle" aria-label="Show password">
+              <svg class="icon icon-eye" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#eye"></use></svg>
+              <svg class="icon icon-eye-off" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#eye-off"></use></svg>
+            </button>
+          </div>
+        </div>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button class="button primary login-submit" type="submit" id="login-button">
+          <span class="button-label" data-i18n="login.submit">Log In</span>
+          <svg class="icon button-spinner" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#loader-circle"></use></svg>
+        </button>
+      </form>
+
+      <div class="divider"><span data-i18n="common.or">OR</span></div>
+
+      <button type="button" class="button outline incognito-button" id="incognito-button">
+        <svg class="icon" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#shield"></use></svg>
+        <span data-i18n="login.incognito">Continue in incognito</span>
+      </button>
+      <p class="login-footer" data-i18n="login.accountsNote">Accounts are created by an administrator.</p>
+    </section>
+  </main>
+
+  <div class="auth-grid" aria-hidden="true"></div>
+
+  <dialog class="modal dialog" id="forgot-dialog">
+    <div class="modal-head">
+      <div>
+        <h2 data-i18n="forgot.title">Password recovery</h2>
+        <p data-i18n="forgot.subtitle">Password resets are handled locally.</p>
+      </div>
+      <button type="button" class="icon-button" data-close-dialog aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="{% static 'icons/ui-sprite.svg' %}?v=20261218#x"></use></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p data-i18n="forgot.body">Ask an administrator to reset your password from the Users page, or run this command on the server machine:</p>
+      <code class="command-block" dir="ltr">python server.py --reset-password &lt;username&gt;</code>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="button primary" data-close-dialog data-i18n="common.close">Close</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="{% static 'js/login.js' %}?v=20261218"></script>
+</body>
+</html>
